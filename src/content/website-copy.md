@@ -95,7 +95,7 @@
   3. `Copywriting` -> `copywriting`
   4. `Voicewright™ (LinkedIn Growth)` -> `voicewright`
   5. `Blog` -> `blog`
-  6. `Academy` -> `https://sliqwritersacademy.carrd.co`
+  6. `Academy` -> `/academy`
   7. `About Us` -> `about`
 * **Primary Header CTA Button:**  
   * *Text:* `Contact Us`  
@@ -109,7 +109,7 @@
   3. `Copywriting` (`copywriting`)
   4. `Voicewright™ (LinkedIn Growth)` (`voicewright`)
   5. `Blog` (`blog`)
-  6. `Academy` (`https://sliqwritersacademy.carrd.co`)
+  6. `Academy` (`/academy`)
   7. `About Us` (`about`)
 
 ---
@@ -470,7 +470,7 @@
    * *Description:* "Leverage LinkedIn to expand your professional network and generate valuable leads. We help you maximize your LinkedIn presence for business growth."
    * *Button:* `Read More`
 4. **Academy:**
-   * *Card Title:* `Academy` (`https://sliqwritersacademy.carrd.co`)
+   * *Card Title:* `Academy` (`/academy`)
    * *Description:* "Level up your copywriting and marketing skills with our courses, masterclasses, and hands-on training for individuals and teams."
    * *Button:* `Explore Academy`
 

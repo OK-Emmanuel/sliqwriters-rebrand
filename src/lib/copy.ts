@@ -60,7 +60,6 @@ export function deliverables(id: string) {
 
 export const callUrl = "https://calendly.com/dehchukwuka/30-mins-chat-with-deh";
 export const whatsappUrl = "https://wa.me/2348133720549";
-export const academyUrl = "https://sliqwritersacademy.carrd.co";
 export const stats = [
   ["9+", "Years in Business"],
   ["$3M+", "Client Revenue Generated"],

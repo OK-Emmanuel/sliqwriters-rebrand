@@ -9,10 +9,145 @@ const links = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Services", "/services"],
+  ["Results", "/case-studies"],
+  ["Academy", "/academy"],
   ["Blog", "/blog"],
   ["Contact Us", "/contact"],
-  ["Results", "/case-studies"],
 ];
+
+const services = [
+  ["Growthwright™", "/growthwright"],
+  ["Voicewright™", "/voicewright"],
+  ["Marketing", "/marketing"],
+  ["Copywriting", "/copywriting"],
+  ["LinkedIn Growth", "/linkedin-growth"],
+  ["Branding", "/branding"],
+  ["Coaching/Mentorship", "/mentorship"],
+];
+
+function Chevron() {
+  return (
+    <svg
+      className="nav-chevron"
+      width="10"
+      height="10"
+      viewBox="0 0 10 10"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="m1.5 3.5 3.5 3.5 3.5-3.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+function ServicesDropdown({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLAnchorElement>(null);
+  const dismissed = useRef(false);
+  return (
+    <div
+      className="nav-dropdown"
+      data-open={open}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => {
+        if (dismissed.current) dismissed.current = false;
+        else setOpen(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !open) return;
+        setOpen(false);
+        if (document.activeElement !== trigger.current) {
+          dismissed.current = true;
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <Link
+        ref={trigger}
+        href="/services"
+        aria-current={pathname === "/services" ? "page" : undefined}
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={() => setOpen(false)}
+      >
+        Services
+        <Chevron />
+      </Link>
+      <ul id="services-menu" className="nav-menu">
+        {services.map(([name, href]) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MobileServices({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-line">
+      <div className="flex items-center justify-between gap-4">
+        <Link
+          className="flex-1 py-4"
+          href="/services"
+          aria-current={pathname === "/services" ? "page" : undefined}
+          onClick={onNavigate}
+        >
+          Services
+        </Link>
+        <button
+          type="button"
+          className="-mr-3 grid size-11 place-items-center text-xl"
+          aria-expanded={open}
+          aria-controls="mobile-services"
+          aria-label="Services list"
+          onClick={() => setOpen(!open)}
+        >
+          <span aria-hidden="true">{open ? "−" : "+"}</span>
+        </button>
+      </div>
+      {open && (
+        <ul id="mobile-services" className="pb-3 pl-4">
+          {services.map(([name, href]) => (
+            <li key={href}>
+              <Link
+                className="flex items-center justify-between py-3"
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={onNavigate}
+              >
+                {name}
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export function Wordmark() {
   return (
@@ -66,7 +201,7 @@ export function Header() {
         </Link>
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-8 self-stretch lg:flex"
         >
           {offer ? (
             <>
@@ -78,15 +213,19 @@ export function Header() {
               </Link>
             </>
           ) : (
-            links.map(([name, href]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-              >
-                {name}
-              </Link>
-            ))
+            links.map(([name, href]) =>
+              href === "/services" ? (
+                <ServicesDropdown key={href} pathname={pathname} />
+              ) : (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                >
+                  {name}
+                </Link>
+              ),
+            )
           )}
         </nav>
         <Link
@@ -118,23 +257,26 @@ export function Header() {
           aria-label="Mobile navigation"
           className="container grid max-h-[calc(100dvh-92px)] gap-0 overflow-y-auto border-t border-line pb-6 lg:hidden"
         >
-          {[
-            ...links,
-            ["Growthwright™", "/growthwright"],
-            ["Voicewright™", "/voicewright"],
-            ["Academy", "https://sliqwritersacademy.carrd.co"],
-          ].map(([name, href]) => (
-            <Link
-              className="flex items-center justify-between border-b border-line py-4"
-              href={href}
-              key={href}
-              aria-current={pathname === href ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {name}
-              <Arrow />
-            </Link>
-          ))}
+          {links.map(([name, href]) =>
+            href === "/services" ? (
+              <MobileServices
+                key={href}
+                pathname={pathname}
+                onNavigate={() => setOpen(false)}
+              />
+            ) : (
+              <Link
+                className="flex items-center justify-between border-b border-line py-4"
+                href={href}
+                key={href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {name}
+                <Arrow />
+              </Link>
+            ),
+          )}
         </nav>
       )}
     </header>

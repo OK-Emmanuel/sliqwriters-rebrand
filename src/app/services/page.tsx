@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CallToAction, Footer } from "@/components/footer";
 import { Process, ServiceOffers } from "@/components/sections";
 import { Arrow, PageHero, Rich } from "@/components/ui";
-import { academyUrl, field, fields } from "@/lib/copy";
+import { field, fields } from "@/lib/copy";
 import { seo } from "@/lib/seo";
 
 export const metadata = seo(
@@ -14,7 +14,7 @@ export const metadata = seo(
 export default function Services() {
   const titles = fields("6.1", "Card Title");
   const descriptions = fields("6.1", "Description");
-  const routes = ["/marketing", "/copywriting", "/linkedin-growth", academyUrl];
+  const routes = ["/marketing", "/copywriting", "/linkedin-growth", "/academy"];
   return (
     <>
       <main id="main">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/ui";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({
         </a>
         <Header />
         {children}
+        <WhatsAppButton />
         <JsonLd
           data={{
             "@context": "https://schema.org",

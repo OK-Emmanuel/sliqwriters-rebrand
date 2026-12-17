@@ -5,7 +5,9 @@ import { createHash } from "node:crypto";
 const source = path.resolve(
   process.argv[2] ?? "C:\\xampp\\htdocs\\sliqwriters",
 );
-const deck = await readFile(path.join(source, "website-copy.md"), "utf8");
+const deck = (
+  await readFile(path.join(source, "website-copy.md"), "utf8")
+).replace(/https?:\/\/sliqwritersacademy\.carrd\.co\/?(?=`)/g, "/academy");
 const headings = [...deck.matchAll(/^### (\d+\.\d+) (.+)$/gm)];
 const sections = Object.fromEntries(
   headings.map((match, index) => {
@@ -24,10 +26,7 @@ const sections = Object.fromEntries(
   }),
 );
 await mkdir("src\\content", { recursive: true });
-await copyFile(
-  path.join(source, "website-copy.md"),
-  "src\\content\\website-copy.md",
-);
+await writeFile("src\\content\\website-copy.md", deck);
 await writeFile(
   "src\\content\\deck.json",
   JSON.stringify(

@@ -47,7 +47,8 @@ constraint and keeps database credentials on cPanel. Documentation checked
 
 ## Content and visual system
 
-- `src/content/website-copy.md` is an unchanged snapshot of the supplied deck.
+- `src/content/website-copy.md` preserves the supplied deck, with legacy
+  Academy links remapped to `/academy` on import.
 - `src/content/deck.json` contains its sections and SHA-256 fingerprint.
 - `src/lib/copy.ts` extracts copy without rewriting sentences or emphasis.
 - `npm run content:import -- C:\xampp\htdocs\sliqwriters` refreshes the snapshot,
@@ -63,11 +64,15 @@ constraint and keeps database credentials on cPanel. Documentation checked
 - Pricing and checkout are deferred by request. No new price/checkout links
   are exposed. The existing PHP checkout was not changed.
 
-Implemented routes: Home, About, Services, Blog/archive/article, Contact,
+Implemented routes: Home, About, Services, Academy, Blog/archive/article, Contact,
 Growthwright, Voicewright, Copywriting, Marketing, LinkedIn Growth, Branding,
 Mentorship, Founder, FAQ, case-study library and eight case-study details.
 Case studies are published from the supplied copy deck, not synchronized from
 the PHP case-study admin. Blog posts remain live database content.
+
+`/academy` presents the CAMP curriculum, program format and payment instructions
+from `academy.md`. Registration continues on Selar and the waitlist uses the
+Academy's WhatsApp group; neither action requires a new checkout or form.
 
 `/index`, `.php` URLs, `/blog-details?slug=...`, and `/case-study?slug=...`
 redirect to the new routes. Existing blog slugs and slug-history redirects are

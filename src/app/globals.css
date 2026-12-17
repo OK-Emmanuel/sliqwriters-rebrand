@@ -116,6 +116,30 @@
   .site-header nav a:hover {
     @apply underline underline-offset-8;
   }
+  .nav-dropdown {
+    @apply relative flex items-center self-stretch;
+  }
+  .nav-dropdown > a {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .nav-chevron {
+    @apply transition-transform duration-150;
+  }
+  .nav-dropdown[data-open="true"] .nav-chevron {
+    @apply rotate-180;
+  }
+  .nav-menu {
+    @apply invisible absolute top-full -left-5 min-w-56 border border-line bg-paper py-2 opacity-0 transition-[opacity,visibility] duration-150;
+  }
+  .nav-dropdown[data-open="true"] .nav-menu {
+    @apply visible opacity-100;
+  }
+  .site-header nav .nav-menu a {
+    @apply block px-5 py-3 whitespace-nowrap;
+  }
+  .whatsapp-button {
+    @apply fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-[#1da851] text-white shadow-[0_4px_14px_rgb(23_25_22/0.25)] transition-colors duration-150 hover:bg-[#178f45] lg:right-8 lg:bottom-8 print:hidden;
+  }
   .header-cta {
     @apply min-h-11 items-center gap-6 bg-ink px-5 py-3 text-xs font-semibold text-white;
   }

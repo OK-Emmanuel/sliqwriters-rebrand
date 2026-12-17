@@ -82,7 +82,7 @@ export function Footer() {
                 ["Copywriting", "/copywriting"],
                 ["Branding", "/branding"],
                 ["Coaching/Mentorship", "/mentorship"],
-                ["Academy", "https://sliqwritersacademy.carrd.co"],
+                ["Academy", "/academy"],
               ].map(([name, href]) => (
                 <Link href={href} key={href}>
                   {name}
